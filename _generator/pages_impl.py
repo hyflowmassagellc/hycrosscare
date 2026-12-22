@@ -328,6 +328,10 @@ def pricing(B, lang, which):
     li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
     srcs = "".join(f'<br><a href="{h}" target="_blank" rel="noopener">{t}</a>' for t, h in c["sources"])
     bench = f'<div class="box" style="margin-top:44px;border-left:5px solid {col};"><h3>{u["bench_h"]}</h3><ul class="list" style="margin-top:12px;">{li(c["bench"])}</ul>' + (f'<p style="margin-top:12px;"><a href="{B.fn("us-vs-china", lang)}" style="font-weight:600;">{B.UI[lang]["n_compare"]} →</a></p>' if which != "us" else '') + (f'<p class="src" style="margin-top:12px;">{srcs[4:]}</p>' if srcs else '') + '</div>'
+    why = ""
+    if which == "us":
+        wh, wl, wp = PR.WHY[lang]
+        why = f'<div class="box" style="margin-top:28px;border-top:4px solid #14625E;"><h3 style="font-size:24px;">{wh}</h3><p style="margin:10px 0 14px;">{wl}</p><ul class="list">{li(wp)}</ul></div>'
     out = B.head(lang, pg, c["title"], c["desc"], org_ld(B, lang, c["desc"])) + B.nav(lang, pg) + f'''  <header class="sec" style="padding-bottom:20px;"><div class="wrap">
     <p class="eyebrow" style="color:{col};">{c["eyebrow"]}</p>
     <h1 class="h1" style="font-size:48px;line-height:1.1;max-width:880px;margin-bottom:18px;">{c["h1"]}</h1>
@@ -337,6 +341,7 @@ def pricing(B, lang, which):
     {groups}
     <h2 class="h2" style="font-size:27px;margin:44px 0 16px;">{u["add_h"]}</h2>{addons}
     {bench}
+    {why}
     <div class="grid g2" style="margin-top:28px;">
       <div class="box"><h3>{u["not_h"]}</h3><ul class="list no" style="margin-top:12px;">{li(c["not_inc"])}</ul></div>
       <div class="box"><h3>{u["pay_h"]}</h3><ul class="list" style="margin-top:12px;">{li(c["pay"])}</ul></div>
