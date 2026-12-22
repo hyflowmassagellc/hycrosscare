@@ -278,34 +278,41 @@
     <div style="max-width: 920px; margin: 0 auto;">
       <p style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #14625E; font-weight: 600; margin-bottom: 12px; text-align: center;">Начать</p>
       <h2 style="font-size: 30px; text-align: center; margin-bottom: 12px;">Начните конфиденциальный разбор случая.</h2>
-      <p style="font-size: 15px; color: #5C6460; text-align: center; max-width: 540px; margin: 0 auto 48px;">Расскажите о своей ситуации. Координатор свяжется с вами в течение [ВРЕМЯ ОТВЕТА].</p>
+      <p style="font-size: 15px; color: #5C6460; text-align: center; max-width: 540px; margin: 0 auto 48px;">Расскажите о своей ситуации. Координатор свяжется с вами в течение 24 часов.</p>
 
-      <form style="background: #FFFFFF; border: 1px solid #E7E2D6; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 20px;">
+      <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST" style="background: #FFFFFF; border: 1px solid #E7E2D6; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 20px;">
+        <input type="hidden" name="access_key" value="9848d85c-0080-49d7-96a6-a1b251d76dbb">
+        <input type="hidden" name="subject" value="New case review request – HyCross Care (RU)">
+        <input type="hidden" name="from_name" value="HyCross Care Website">
+        <input type="hidden" name="page_language" value="RU">
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
         <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
           <div style="display: flex; flex-direction: column; gap: 6px;">
             <label for="fullname" style="font-size: 13.5px; color: #4A4F4C;">Полное имя</label>
-            <input id="fullname" type="text" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3;">
+            <input id="fullname" name="name" required type="text" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3;">
           </div>
           <div style="display: flex; flex-direction: column; gap: 6px;">
             <label for="email" style="font-size: 13.5px; color: #4A4F4C;">Электронная почта</label>
-            <input id="email" type="email" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3;">
+            <input id="email" name="email" required type="email" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3;">
           </div>
         </div>
         <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
           <div style="display: flex; flex-direction: column; gap: 6px;">
             <label for="phone" style="font-size: 13.5px; color: #4A4F4C;">Телефон (с кодом страны)</label>
-            <input id="phone" type="tel" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3;">
+            <input id="phone" name="phone" type="tel" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3;">
           </div>
           <div style="display: flex; flex-direction: column; gap: 6px;">
             <label for="lang" style="font-size: 13.5px; color: #4A4F4C;">Предпочитаемый язык</label>
-            <input id="lang" type="text" placeholder="English / Русский / Français" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3;">
+            <input id="lang" name="preferred_language" type="text" placeholder="English / Русский / Français" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3;">
           </div>
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px;">
           <label for="msg" style="font-size: 13.5px; color: #4A4F4C;">Кратко опишите вашу ситуацию</label>
-          <textarea id="msg" rows="4" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3; resize: vertical;"></textarea>
+          <textarea id="msg" name="message" required rows="4" style="padding: 11px 12px; border: 1px solid #D9CFC1; border-radius: 8px; background: #FAF8F3; resize: vertical;"></textarea>
         </div>
-        <button type="submit" style="align-self: flex-start; background: #14625E; color: #FAF8F3; padding: 13px 28px; border: none; border-radius: 8px; font-size: 15px; font-weight: 500; margin-top: 8px;">Отправить запрос на разбор случая</button>
+        <p style="font-size: 13px; color: #5C6460; line-height: 1.6; margin: -6px 0 0;">Медицинские документы можно отправить позже по e-mail (info@hycrosscare.com) — прикладывать их здесь не нужно. Ваши данные конфиденциальны и используются только для рассмотрения вашего случая.</p>
+        <button id="inquiry-submit" type="submit" style="align-self: flex-start; background: #14625E; color: #FAF8F3; padding: 13px 28px; border: none; border-radius: 8px; font-size: 15px; font-weight: 500; margin-top: 8px;">Отправить запрос на разбор случая</button>
+        <p id="inquiry-status" role="status" aria-live="polite" style="display: none; font-size: 14.5px; line-height: 1.6; margin: 0; padding: 14px 16px; border-radius: 8px;"></p>
       </form>
     </div>
   </section>
@@ -325,7 +332,7 @@
       <div style="display: flex; gap: 56px; flex-wrap: wrap;">
         <div>
           <p style="font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #7C8985; margin-bottom: 14px;">Контакты</p>
-          <p style="font-size: 13.5px; margin-bottom: 8px;">[info@hycrosscare.com]</p>
+          <p style="font-size: 13.5px; margin-bottom: 8px;"><a href="mailto:info@hycrosscare.com" style="color: inherit;">info@hycrosscare.com</a></p>
           <p style="font-size: 13.5px; margin-bottom: 8px;"><a href="tel:+18312244774" style="color: inherit;">+1 (831) 224-4774</a></p>
         </div>
         <div>
@@ -342,5 +349,22 @@
   </footer>
 
 </div>
+
+<script>
+(function () {
+  var form = document.getElementById("inquiry-form"); if (!form) return;
+  var btn = document.getElementById("inquiry-submit"), status = document.getElementById("inquiry-status"), label = btn.textContent;
+  var MSG = { sending: 'Отправка…', ok: 'Спасибо — ваша заявка получена. Координатор ответит в течение 24 часов.', err: 'Извините, произошла ошибка. Напишите на info@hycrosscare.com или позвоните: +1 (831) 224-4774.' };
+  function show(text, ok) { status.textContent = text; status.style.display = "block"; status.style.background = ok ? "#E8F2EF" : "#FBEDE8"; status.style.color = ok ? "#14625E" : "#8A3A1E"; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); btn.disabled = true; btn.textContent = MSG.sending; btn.style.opacity = "0.7"; status.style.display = "none";
+    fetch(form.action, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.success) { form.reset(); show(MSG.ok, true); } else { show(MSG.err, false); } })
+      .catch(function () { show(MSG.err, false); })
+      .finally(function () { btn.disabled = false; btn.textContent = label; btn.style.opacity = "1"; });
+  });
+})();
+</script>
 </body>
 </html>
