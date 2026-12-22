@@ -28,22 +28,22 @@ UI = {
  "en": dict(add_h="Add-ons", n_pricing="Pricing", tab_us="Care in the U.S.", tab_cn="Care in China", svc="Service", inc="What's included", pr="Price (USD)",
             not_h="What our fee does not include", pay_h="Payment terms", b2b_h="For clinics, medical agencies and insurers",
             bench_h="How our prices compare", cta2="Book a consultation", cta2_cn="Get a free first consultation", partner_cta="Ask about a partnership",
-            hero_free="Care in China: free 20-minute first consultation · Care in the U.S.: 30-minute consultation $150", hero_nc="We are not a hospital · no hidden commissions",
+            hero_free="Care in China: free 20-minute first consultation · Care in the U.S.: 30-minute consultation $150, credited if you go ahead", hero_nc="We are not a hospital · no hidden commissions",
             btn_free="Book a consultation", btn_us="Care in the U.S.", btn_cn="Care in China", see_prices="See prices"),
  "ru": dict(add_h="Дополнительные услуги", n_pricing="Цены", tab_us="Лечение в США", tab_cn="Лечение в Китае", svc="Услуга", inc="Что входит", pr="Цена (USD)",
             not_h="Что не входит в наш гонорар", pay_h="Условия оплаты", b2b_h="Для клиник, медицинских агентств и страховых компаний",
             bench_h="Как соотносятся наши цены", cta2="Записаться на консультацию", cta2_cn="Бесплатная первичная консультация", partner_cta="Обсудить партнёрство",
-            hero_free="Лечение в Китае: бесплатная консультация 20 минут · Лечение в США: консультация 30 минут — 150 $", hero_nc="Мы не больница · без скрытых комиссий",
+            hero_free="Лечение в Китае: бесплатная консультация 20 минут · Лечение в США: консультация 30 минут — 150 $, засчитывается при продолжении", hero_nc="Мы не больница · без скрытых комиссий",
             btn_free="Записаться на консультацию", btn_us="Лечение в США", btn_cn="Лечение в Китае", see_prices="Смотреть цены"),
  "fr": dict(add_h="Services complémentaires", n_pricing="Tarifs", tab_us="Se soigner aux États-Unis", tab_cn="Se soigner en Chine", svc="Service", inc="Ce qui est inclus", pr="Prix (USD)",
             not_h="Ce que nos honoraires n'incluent pas", pay_h="Conditions de paiement", b2b_h="Pour cliniques, agences médicales et assureurs",
             bench_h="Nos prix en perspective", cta2="Prendre rendez-vous", cta2_cn="Première consultation gratuite", partner_cta="Discuter d'un partenariat",
-            hero_free="Soins en Chine : première consultation gratuite de 20 minutes · Soins aux États-Unis : consultation de 30 minutes à 150 $", hero_nc="Nous ne sommes pas un hôpital · aucune commission cachée",
+            hero_free="Soins en Chine : première consultation gratuite de 20 minutes · Soins aux États-Unis : consultation de 30 minutes à 150 $, déduite si vous poursuivez", hero_nc="Nous ne sommes pas un hôpital · aucune commission cachée",
             btn_free="Prendre rendez-vous", btn_us="Soins aux États-Unis", btn_cn="Soins en Chine", see_prices="Voir les tarifs"),
  "es": dict(add_h="Servicios adicionales", n_pricing="Precios", tab_us="Atención en EE. UU.", tab_cn="Atención en China", svc="Servicio", inc="Qué incluye", pr="Precio (USD)",
             not_h="Qué no incluyen nuestros honorarios", pay_h="Condiciones de pago", b2b_h="Para clínicas, agencias médicas y aseguradoras",
             bench_h="Cómo se comparan nuestros precios", cta2="Reservar una consulta", cta2_cn="Primera consulta gratuita", partner_cta="Consultar una alianza",
-            hero_free="Atención en China: primera consulta gratuita de 20 minutos · Atención en EE. UU.: consulta de 30 minutos, 150 US$", hero_nc="No somos un hospital · sin comisiones ocultas",
+            hero_free="Atención en China: primera consulta gratuita de 20 minutos · Atención en EE. UU.: consulta de 30 minutos, 150 US$, descontable si continúa", hero_nc="No somos un hospital · sin comisiones ocultas",
             btn_free="Reservar una consulta", btn_us="Atención en EE. UU.", btn_cn="Atención en China", see_prices="Ver precios"),
 }
 
@@ -55,7 +55,7 @@ US = {
   lead="Leading U.S. centers are among the best in the world — and among the most complex to navigate. Our fees are fixed and agreed before work begins. Hospital and physician charges are always billed by the hospital, not by us.",
   groups=[
    ("Assessment", [
-     ("First consultation", "30-minute video call with a U.S. care coordinator: your goals, your records, whether the U.S. is the right choice and what it may cost", ("fix", 150)),
+     ("First consultation", "30-minute video call with a U.S. care coordinator: your goals, your records, whether the U.S. is the right choice and what it may cost. Credited in full toward any paid service if you go ahead", ("fix", 150)),
      ("Records review & medical translation", "Up to 50 pages organised, translated into English and summarised for U.S. specialists", ("fix", 1500)),
      ("U.S. expert second opinion — coordination", "We prepare the case, choose the right program, submit records and explain the written opinion to you. The hospital's own fee is separate", ("fix", 2500)),
    ]),
@@ -94,7 +94,7 @@ US["ru"] = dict(title="Цены — лечение в США | HyCross Care",
   lead="Ведущие клиники США — одни из лучших в мире, но и одни из самых сложных для иностранного пациента. Наш гонорар фиксирован и согласуется до начала работы. Счета за лечение всегда выставляет сама больница, а не мы.",
   groups=[
    ("Оценка случая", [
-     ("Первичная консультация", "30 минут по видео с координатором в США: ваши цели, документы, стоит ли ехать именно в США и сколько это может стоить", ("fix", 150)),
+     ("Первичная консультация", "30 минут по видео с координатором в США: ваши цели, документы, стоит ли ехать именно в США и сколько это может стоить. Полностью засчитывается в оплату услуг, если вы продолжите", ("fix", 150)),
      ("Анализ и медицинский перевод документов", "До 50 страниц: систематизация, перевод на английский и резюме для американских специалистов", ("fix", 1500)),
      ("Второе мнение экспертов США — координация", "Готовим случай, выбираем программу, передаём документы и объясняем заключение. Гонорар больницы оплачивается отдельно", ("fix", 2500)),
    ]),
@@ -132,7 +132,7 @@ US["fr"] = dict(title="Tarifs — se soigner aux États-Unis | HyCross Care",
   lead="Les grands centres américains comptent parmi les meilleurs au monde — et parmi les plus complexes pour un patient étranger. Nos honoraires sont fixes et convenus avant tout travail. Les frais médicaux sont toujours facturés par l'hôpital, pas par nous.",
   groups=[
    ("Évaluation", [
-     ("Première consultation", "30 minutes en visio avec un coordinateur aux États-Unis : vos objectifs, votre dossier, si les États-Unis sont le bon choix et le coût probable", ("fix", 150)),
+     ("Première consultation", "30 minutes en visio avec un coordinateur aux États-Unis : vos objectifs, votre dossier, si les États-Unis sont le bon choix et le coût probable. Entièrement déduite de tout service payant si vous poursuivez", ("fix", 150)),
      ("Analyse et traduction médicale du dossier", "Jusqu'à 50 pages organisées, traduites en anglais et résumées pour les spécialistes américains", ("fix", 1500)),
      ("Deuxième avis d'experts américains — coordination", "Préparation du dossier, choix du programme, envoi et explication de l'avis écrit. Les honoraires de l'hôpital sont en sus", ("fix", 2500)),
    ]),
@@ -170,7 +170,7 @@ US["es"] = dict(title="Precios — atención médica en Estados Unidos | HyCross
   lead="Los grandes centros de EE. UU. están entre los mejores del mundo, y también entre los más complejos para un paciente extranjero. Nuestros honorarios son fijos y se acuerdan antes de empezar. Los cargos médicos siempre los factura el hospital, no nosotros.",
   groups=[
    ("Evaluación", [
-     ("Primera consulta", "30 minutos por video con un coordinador en EE. UU.: sus objetivos, su historia clínica, si EE. UU. es la opción adecuada y cuánto puede costar", ("fix", 150)),
+     ("Primera consulta", "30 minutos por video con un coordinador en EE. UU.: sus objetivos, su historia clínica, si EE. UU. es la opción adecuada y cuánto puede costar. Se descuenta íntegramente de cualquier servicio pagado si continúa", ("fix", 150)),
      ("Revisión y traducción médica de la historia clínica", "Hasta 50 páginas ordenadas, traducidas al inglés y resumidas para especialistas de EE. UU.", ("fix", 1500)),
      ("Segunda opinión de expertos de EE. UU. — coordinación", "Preparamos el caso, elegimos el programa, enviamos la documentación y le explicamos el informe. La tarifa del hospital es aparte", ("fix", 2500)),
    ]),
