@@ -7,7 +7,8 @@ from content_pages import ABOUT, CENTERS, CHINA, VISA, PRIVACY
 from content_regions import REGIONS, REGION_UI
 from ui import UI, LANGS, LANGNAME
 from content_more import UI_ADD
-for _l in UI: UI[_l].update(UI_ADD[_l])
+import content_pricing as _PR
+for _l in UI: UI[_l].update(UI_ADD[_l]); UI[_l]["n_pricing"] = _PR.UI[_l]["n_pricing"]; UI[_l]["n_p_us"] = _PR.UI[_l]["tab_us"]; UI[_l]["n_p_cn"] = _PR.UI[_l]["tab_cn"]
 
 ROOT = sys.argv[1]
 BASE = "https://hycrosscare.com/"
@@ -41,6 +42,7 @@ CSS = """
   .box p { font-size: 15px; line-height: 1.65; color: #5C6460; margin: 0; }
   .btn { display: inline-block; background: #14625E; color: #FAF8F3; padding: 14px 28px; border-radius: 8px; font-size: 15.5px; font-weight: 500; border: none; cursor: pointer; }
   .btn2 { display: inline-block; border: 1px solid #C9D6D3; color: #1C2321; padding: 13px 26px; border-radius: 8px; font-size: 15.5px; background: #FFFFFF; }
+  .hbtn { display: inline-block; padding: 18px 32px; border-radius: 12px; font-size: 20px; font-weight: 700; box-shadow: 0 3px 10px rgba(28,35,33,.16); }
   .list { list-style: none; padding: 0; margin: 0; }
   .list li { display: flex; gap: 12px; margin-bottom: 12px; font-size: 15.5px; line-height: 1.6; color: #2E3532; }
   .list li::before { content: "✓"; color: #14625E; font-weight: 700; flex: none; }
@@ -62,7 +64,7 @@ CSS = """
   @media (max-width: 980px) {
     .hide-mobile { display: none !important; } .menu-btn { display: inline-flex; } nav.top { flex-wrap: wrap; padding: 14px 18px; }
     .sec { padding: 64px 22px; } .g2, .g3 { grid-template-columns: 1fr; } .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .h1 { font-size: 38px !important; } .h2 { font-size: 29px; } .stack { flex-direction: column !important; }
+    .h1 { font-size: 38px !important; } .hero-btns .hbtn { width: 100%; text-align: center; box-sizing: border-box; } .ptable thead { display: none; } .ptable tr { display: block; padding: 12px 8px; } .ptable td { display: block; padding: 4px 8px !important; width: auto !important; text-align: left !important; white-space: normal !important; } .h2 { font-size: 29px; } .stack { flex-direction: column !important; }
   }
 """
 LOGO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FAF8F3" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>'
@@ -101,11 +103,11 @@ def head(lang, page, title, desc, ld=None):
 def nav(lang, page):
     u = UI[lang]; H = fn("home", lang)
     links = [(fn('us-centers', lang), u["n_centers"]), (fn("china-hospitals", lang), u["n_china"]), (fn("how-it-works", lang), u["n_how"]),
-             (fn("costs", lang), u["n_costs"]), (fn("blog", lang), u["n_blog"]), (fn("about", lang), u["n_about"])]
+             (fn("pricing-us", lang), u["n_pricing"]), (fn("blog", lang), u["n_blog"]), (fn("about", lang), u["n_about"])]
     desk = "\n".join(f'      <a class="navlink" href="{h}">{t}</a>' for h, t in links)
     sw = ' <span style="color:#C9CFCB;">/</span> '.join(
         (f'<span style="color:#14625E;font-weight:600;">{LANGNAME[l]}</span>' if l == lang else f'<a class="navlink" style="font-size:12.5px;color:#7A817E;" href="{fn(page, l)}">{LANGNAME[l]}</a>') for l in LANGS)
-    mlinks = "\n".join(f'      <a class="mm-link" href="{h}">{t}</a>' for h, t in [(H, u["n_home"])] + links + [(fn("upload-records", lang), u["n_upload"]), (fn("visa-travel", lang), u["n_visa"]), (fn("us-vs-china", lang), u["n_compare"]), (f"{H}#regions", u["n_regions"]), (f"{H}#faq", u["n_faq"]), (fn("privacy", lang), u["n_privacy"])])
+    mlinks = "\n".join(f'      <a class="mm-link" href="{h}">{t}</a>' for h, t in [(H, u["n_home"])] + [x for x in links if "pricing" not in x[0]] + [(fn("pricing-us", lang), "💲 " + u["n_p_us"]), (fn("pricing-china", lang), "💲 " + u["n_p_cn"]), (fn("costs", lang), u["n_costs"]), (fn("upload-records", lang), u["n_upload"]), (fn("visa-travel", lang), u["n_visa"]), (fn("us-vs-china", lang), u["n_compare"]), (f"{H}#regions", u["n_regions"]), (f"{H}#faq", u["n_faq"]), (fn("privacy", lang), u["n_privacy"])])
     return f'''  <nav class="top">
     <a href="{H}" style="display:flex;align-items:center;gap:10px;">
       <span style="width:30px;height:30px;border-radius:8px;background:#14625E;display:inline-flex;align-items:center;justify-content:center;">{LOGO}</span>
@@ -129,7 +131,7 @@ def nav(lang, page):
 
 def footer(lang):
     u = UI[lang]; H = fn("home", lang)
-    pages = [(fn("us-centers", lang), u["n_centers"]), (fn("china-hospitals", lang), u["n_china"]), (fn("us-vs-china", lang), u["n_compare"]), (fn("how-it-works", lang), u["n_how"]), (fn("costs", lang), u["n_costs"]), (fn("visa-travel", lang), u["n_visa"]), (fn("blog", lang), u["n_blog"]), (fn("about", lang), u["n_about"]), (fn("privacy", lang), u["n_privacy"])]
+    pages = [(fn("us-centers", lang), u["n_centers"]), (fn("china-hospitals", lang), u["n_china"]), (fn("us-vs-china", lang), u["n_compare"]), (fn("how-it-works", lang), u["n_how"]), (fn("pricing-us", lang), u["n_p_us"] + " — " + u["n_pricing"]), (fn("pricing-china", lang), u["n_p_cn"] + " — " + u["n_pricing"]), (fn("costs", lang), u["n_costs"]), (fn("upload-records", lang), u["n_upload"]), (fn("visa-travel", lang), u["n_visa"]), (fn("blog", lang), u["n_blog"]), (fn("about", lang), u["n_about"]), (fn("privacy", lang), u["n_privacy"])]
     regs = [(fn(r, lang), REGIONS[r][lang]["name"]) for r in REGIONS]
     col = lambda t, items: f'<div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">{t}</p>' + "".join(f'<p style="margin:0 0 8px;"><a href="{h}" style="color:#C9D6D3;font-size:13.5px;">{x}</a></p>' for h, x in items) + "</div>"
     return f'''  <footer style="background:#1C2321;color:#9FB0AC;padding:56px 56px 32px;">

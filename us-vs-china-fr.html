@@ -46,6 +46,7 @@
   .box p { font-size: 15px; line-height: 1.65; color: #5C6460; margin: 0; }
   .btn { display: inline-block; background: #14625E; color: #FAF8F3; padding: 14px 28px; border-radius: 8px; font-size: 15.5px; font-weight: 500; border: none; cursor: pointer; }
   .btn2 { display: inline-block; border: 1px solid #C9D6D3; color: #1C2321; padding: 13px 26px; border-radius: 8px; font-size: 15.5px; background: #FFFFFF; }
+  .hbtn { display: inline-block; padding: 18px 32px; border-radius: 12px; font-size: 20px; font-weight: 700; box-shadow: 0 3px 10px rgba(28,35,33,.16); }
   .list { list-style: none; padding: 0; margin: 0; }
   .list li { display: flex; gap: 12px; margin-bottom: 12px; font-size: 15.5px; line-height: 1.6; color: #2E3532; }
   .list li::before { content: "✓"; color: #14625E; font-weight: 700; flex: none; }
@@ -67,7 +68,7 @@
   @media (max-width: 980px) {
     .hide-mobile { display: none !important; } .menu-btn { display: inline-flex; } nav.top { flex-wrap: wrap; padding: 14px 18px; }
     .sec { padding: 64px 22px; } .g2, .g3 { grid-template-columns: 1fr; } .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .h1 { font-size: 38px !important; } .h2 { font-size: 29px; } .stack { flex-direction: column !important; }
+    .h1 { font-size: 38px !important; } .hero-btns .hbtn { width: 100%; text-align: center; box-sizing: border-box; } .ptable thead { display: none; } .ptable tr { display: block; padding: 12px 8px; } .ptable td { display: block; padding: 4px 8px !important; width: auto !important; text-align: left !important; white-space: normal !important; } .h2 { font-size: 29px; } .stack { flex-direction: column !important; }
   }
 </style>
 </head>
@@ -81,7 +82,7 @@
       <a class="navlink" href="us-centers-fr.html">Hôpitaux américains</a>
       <a class="navlink" href="china-hospitals-fr.html">Hôpitaux en Chine</a>
       <a class="navlink" href="how-it-works-fr.html">Comment ça marche</a>
-      <a class="navlink" href="costs-fr.html">Coûts et paiement</a>
+      <a class="navlink" href="pricing-us-fr.html">Tarifs</a>
       <a class="navlink" href="blog-fr.html">Blog</a>
       <a class="navlink" href="about-fr.html">À propos</a>
     </div>
@@ -96,9 +97,11 @@
       <a class="mm-link" href="us-centers-fr.html">Hôpitaux américains</a>
       <a class="mm-link" href="china-hospitals-fr.html">Hôpitaux en Chine</a>
       <a class="mm-link" href="how-it-works-fr.html">Comment ça marche</a>
-      <a class="mm-link" href="costs-fr.html">Coûts et paiement</a>
       <a class="mm-link" href="blog-fr.html">Blog</a>
       <a class="mm-link" href="about-fr.html">À propos</a>
+      <a class="mm-link" href="pricing-us-fr.html">💲 Se soigner aux États-Unis</a>
+      <a class="mm-link" href="pricing-china-fr.html">💲 Se soigner en Chine</a>
+      <a class="mm-link" href="costs-fr.html">Coûts et paiement</a>
       <a class="mm-link" href="upload-records-fr.html">Envoyer le dossier</a>
       <a class="mm-link" href="visa-travel-fr.html">Visa et voyage</a>
       <a class="mm-link" href="us-vs-china-fr.html">États-Unis ou Chine</a>
@@ -133,7 +136,7 @@
         <p style="font-size:13.5px;margin:0 0 6px;">WhatsApp: <a href="https://wa.me/18312244774" target="_blank" rel="noopener" style="color:#C9D6D3;">+1 (831) 224-4774</a></p>
         <p style="font-size:13.5px;margin:0 0 6px;">WeChat: +1 (831) 224-4774</p>
         <p style="font-size:13.5px;margin:0;">Telegram: <a href="https://t.me/+18312244774" target="_blank" rel="noopener" style="color:#C9D6D3;">+1 (831) 224-4774</a></p></div>
-      <div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">Pages</p><p style="margin:0 0 8px;"><a href="us-centers-fr.html" style="color:#C9D6D3;font-size:13.5px;">Hôpitaux américains</a></p><p style="margin:0 0 8px;"><a href="china-hospitals-fr.html" style="color:#C9D6D3;font-size:13.5px;">Hôpitaux en Chine</a></p><p style="margin:0 0 8px;"><a href="us-vs-china-fr.html" style="color:#C9D6D3;font-size:13.5px;">États-Unis ou Chine</a></p><p style="margin:0 0 8px;"><a href="how-it-works-fr.html" style="color:#C9D6D3;font-size:13.5px;">Comment ça marche</a></p><p style="margin:0 0 8px;"><a href="costs-fr.html" style="color:#C9D6D3;font-size:13.5px;">Coûts et paiement</a></p><p style="margin:0 0 8px;"><a href="visa-travel-fr.html" style="color:#C9D6D3;font-size:13.5px;">Visa et voyage</a></p><p style="margin:0 0 8px;"><a href="blog-fr.html" style="color:#C9D6D3;font-size:13.5px;">Blog</a></p><p style="margin:0 0 8px;"><a href="about-fr.html" style="color:#C9D6D3;font-size:13.5px;">À propos</a></p><p style="margin:0 0 8px;"><a href="privacy-fr.html" style="color:#C9D6D3;font-size:13.5px;">Confidentialité</a></p></div>
+      <div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">Pages</p><p style="margin:0 0 8px;"><a href="us-centers-fr.html" style="color:#C9D6D3;font-size:13.5px;">Hôpitaux américains</a></p><p style="margin:0 0 8px;"><a href="china-hospitals-fr.html" style="color:#C9D6D3;font-size:13.5px;">Hôpitaux en Chine</a></p><p style="margin:0 0 8px;"><a href="us-vs-china-fr.html" style="color:#C9D6D3;font-size:13.5px;">États-Unis ou Chine</a></p><p style="margin:0 0 8px;"><a href="how-it-works-fr.html" style="color:#C9D6D3;font-size:13.5px;">Comment ça marche</a></p><p style="margin:0 0 8px;"><a href="pricing-us-fr.html" style="color:#C9D6D3;font-size:13.5px;">Se soigner aux États-Unis — Tarifs</a></p><p style="margin:0 0 8px;"><a href="pricing-china-fr.html" style="color:#C9D6D3;font-size:13.5px;">Se soigner en Chine — Tarifs</a></p><p style="margin:0 0 8px;"><a href="costs-fr.html" style="color:#C9D6D3;font-size:13.5px;">Coûts et paiement</a></p><p style="margin:0 0 8px;"><a href="upload-records-fr.html" style="color:#C9D6D3;font-size:13.5px;">Envoyer le dossier</a></p><p style="margin:0 0 8px;"><a href="visa-travel-fr.html" style="color:#C9D6D3;font-size:13.5px;">Visa et voyage</a></p><p style="margin:0 0 8px;"><a href="blog-fr.html" style="color:#C9D6D3;font-size:13.5px;">Blog</a></p><p style="margin:0 0 8px;"><a href="about-fr.html" style="color:#C9D6D3;font-size:13.5px;">À propos</a></p><p style="margin:0 0 8px;"><a href="privacy-fr.html" style="color:#C9D6D3;font-size:13.5px;">Confidentialité</a></p></div>
       <div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">Patients de</p><p style="margin:0 0 8px;"><a href="patients-united-states-fr.html" style="color:#C9D6D3;font-size:13.5px;">États-Unis</a></p><p style="margin:0 0 8px;"><a href="patients-canada-fr.html" style="color:#C9D6D3;font-size:13.5px;">Canada</a></p><p style="margin:0 0 8px;"><a href="patients-australia-new-zealand-fr.html" style="color:#C9D6D3;font-size:13.5px;">Australie et Nouvelle-Zélande</a></p><p style="margin:0 0 8px;"><a href="patients-europe-fr.html" style="color:#C9D6D3;font-size:13.5px;">Europe et Royaume-Uni</a></p><p style="margin:0 0 8px;"><a href="patients-africa-fr.html" style="color:#C9D6D3;font-size:13.5px;">Afrique</a></p><p style="margin:0 0 8px;"><a href="patients-latin-america-fr.html" style="color:#C9D6D3;font-size:13.5px;">Amérique latine</a></p><p style="margin:0 0 8px;"><a href="patients-central-asia-cis-fr.html" style="color:#C9D6D3;font-size:13.5px;">Asie centrale et CEI</a></p></div>
       <div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">Langues</p><p style="margin:0 0 8px;"><a href="index.html" style="color:#C9D6D3;font-size:13.5px;">EN — English</a></p><p style="margin:0 0 8px;"><a href="ru.html" style="color:#C9D6D3;font-size:13.5px;">RU — Русский</a></p><p style="margin:0 0 8px;"><a href="fr.html" style="color:#C9D6D3;font-size:13.5px;">FR — Français</a></p><p style="margin:0 0 8px;"><a href="es.html" style="color:#C9D6D3;font-size:13.5px;">ES — Español</a></p></div>
     </div>

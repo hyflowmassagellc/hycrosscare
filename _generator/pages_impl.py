@@ -112,7 +112,8 @@ document.getElementById('inquiry').addEventListener('submit', function (e) {{
     <h1 class="h1" style="font-size:56px;line-height:1.07;max-width:900px;margin-bottom:22px;">{h["h1"]}</h1>
     <p class="lead" style="font-size:19px;max-width:780px;">{h["lead"]}</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 34px;">{chips}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;"><a class="btn" href="#contact">{u["cta"]}</a><a class="btn2" href="#destinations">{d["dest_h"]}</a></div>
+    <div class="hero-btns" style="display:flex;flex-wrap:wrap;gap:14px;"><a class="hbtn" href="#contact" style="background:#14625E;color:#FFF;">{PR.UI[lang]["btn_free"]}</a><a class="hbtn" href="{B.fn("pricing-us", lang)}" style="background:#1F3A5F;color:#FFF;">🇺🇸 {PR.UI[lang]["btn_us"]}</a><a class="hbtn" href="{B.fn("pricing-china", lang)}" style="background:#A2472A;color:#FFF;">🇨🇳 {PR.UI[lang]["btn_cn"]}</a></div>
+    <p style="margin:16px 0 0;font-size:14.5px;color:#4A4F4C;">✓ {PR.UI[lang]["hero_free"]} &nbsp;·&nbsp; {PR.UI[lang]["hero_nc"]}</p>
   </div></header>
 ''' + dest + f'''  <section class="sec" id="services"><div class="wrap"><p class="eyebrow">{h["svc_eyebrow"]}</p><h2 class="h2">{h["svc_h"]}</h2>
     <div class="grid g3" style="margin-top:32px;">{svc}</div></div></section>
@@ -229,6 +230,7 @@ def costs(B, lang):
     pts = "".join(f'<div class="box"><h3>{t}</h3><p>{x}</p></div>' for t, x in c["pts"])
     out = B.head(lang, "costs", c["title"], c["desc"], [org_ld(B, lang, c["desc"]), B.faq_ld(c["faq"])]) + B.nav(lang, "costs") + B.page_header(c["eyebrow"], c["h1"], c["lead"], B.UI[lang]["cta"], lang) + f'''  <section class="sec" style="padding-top:0;"><div class="wrap">
     <div class="grid g2">{pts}</div>
+    <p style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;"><a class="hbtn" href="{B.fn("pricing-us", lang)}" style="background:#1F3A5F;color:#FFF;">🇺🇸 {PR.UI[lang]["tab_us"]} — {PR.UI[lang]["see_prices"]}</a><a class="hbtn" href="{B.fn("pricing-china", lang)}" style="background:#A2472A;color:#FFF;">🇨🇳 {PR.UI[lang]["tab_cn"]} — {PR.UI[lang]["see_prices"]}</a></p>
     <div style="max-width:860px;margin-top:56px;">{B.faq_block(c["faq"])}</div>
     {B.srcline(lang, [CP.S_SH, CP.S_MAYO, CP.S_CC])}
   </div></section>
@@ -250,6 +252,7 @@ def compare(B, lang):
     B.write(B.fn("us-vs-china", lang), out)
 
 import content_blog as CB
+import content_pricing as PR
 def blog_fn(slug, lang): return f"blog-{slug}.html" if lang == "en" else f"blog-{slug}-{lang}.html"
 def blog(B, lang):
     u = CB.BLOG_UI[lang]
@@ -311,10 +314,43 @@ def upload(B, lang):
 ''' + B.footer(lang)
     B.write(B.fn("upload-records", lang), out)
 
+def pricing(B, lang, which):
+    c = (PR.US if which == "us" else PR.CN)[lang]; u = PR.UI[lang]; pg = "pricing-" + ("us" if which == "us" else "china")
+    col = "#1F3A5F" if which == "us" else "#A2472A"
+    tab = lambda w, t: f'<a href="{B.fn("pricing-" + w, lang)}" style="padding:12px 22px;border-radius:999px;font-weight:700;font-size:16px;{"background:" + ("#1F3A5F" if w=="us" else "#A2472A") + ";color:#FFF;" if (w=="us")==(which=="us") else "background:#FFF;color:#1C2321;border:1px solid #D5DED8;"}">{t}</a>'
+    tabs = f'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;">{tab("us", "🇺🇸 " + u["tab_us"])}{tab("china", "🇨🇳 " + u["tab_cn"])}</div>'
+    def table(rows, three=True):
+        tr = "".join(f'<tr style="border-top:1px solid #E7E2D6;"><td style="padding:14px 16px;font-weight:600;font-size:15px;vertical-align:top;width:28%;">{a}</td>' + (f'<td style="padding:14px 16px;font-size:14.5px;line-height:1.6;color:#4A4F4C;vertical-align:top;">{b}</td>' if three else '') + f'<td style="padding:14px 16px;font-weight:700;font-size:16px;color:{col};white-space:nowrap;vertical-align:top;text-align:right;">{PR.price(pr, lang)}</td></tr>' for (a, b, pr) in rows)
+        th = f'<tr><th style="text-align:left;padding:12px 16px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#7A817E;">{u["svc"]}</th>' + (f'<th style="text-align:left;padding:12px 16px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#7A817E;">{u["inc"]}</th>' if three else '') + f'<th style="text-align:right;padding:12px 16px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#7A817E;">{u["pr"]}</th></tr>'
+        return f'<div class="box" style="padding:6px;overflow-x:auto;"><table class="ptable" style="width:100%;border-collapse:collapse;"><thead>{th}</thead><tbody>{tr}</tbody></table></div>'
+    groups = "".join(f'<h2 class="h2" style="font-size:27px;margin:44px 0 16px;">{g}</h2>{table(rows)}' for g, rows in c["groups"])
+    addons = table([(a, "", pr) for a, pr in c["addons"]], three=False)
+    li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
+    srcs = "".join(f'<br><a href="{h}" target="_blank" rel="noopener">{t}</a>' for t, h in c["sources"])
+    bench = f'<div class="box" style="margin-top:44px;border-left:5px solid {col};"><h3>{u["bench_h"]}</h3><ul class="list" style="margin-top:12px;">{li(c["bench"])}</ul>' + (f'<p style="margin-top:12px;"><a href="{B.fn("us-vs-china", lang)}" style="font-weight:600;">{B.UI[lang]["n_compare"]} →</a></p>' if which != "us" else '') + (f'<p class="src" style="margin-top:12px;">{srcs[4:]}</p>' if srcs else '') + '</div>'
+    out = B.head(lang, pg, c["title"], c["desc"], org_ld(B, lang, c["desc"])) + B.nav(lang, pg) + f'''  <header class="sec" style="padding-bottom:20px;"><div class="wrap">
+    <p class="eyebrow" style="color:{col};">{c["eyebrow"]}</p>
+    <h1 class="h1" style="font-size:48px;line-height:1.1;max-width:880px;margin-bottom:18px;">{c["h1"]}</h1>
+    <p class="lead" style="font-size:18.5px;">{c["lead"]}</p>{tabs}
+  </div></header>
+  <section class="sec" style="padding-top:0;"><div class="wrap">
+    {groups}
+    <h2 class="h2" style="font-size:27px;margin:44px 0 16px;">{u["add_h"]}</h2>{addons}
+    {bench}
+    <div class="grid g2" style="margin-top:28px;">
+      <div class="box"><h3>{u["not_h"]}</h3><ul class="list no" style="margin-top:12px;">{li(c["not_inc"])}</ul></div>
+      <div class="box"><h3>{u["pay_h"]}</h3><ul class="list" style="margin-top:12px;">{li(c["pay"])}</ul></div>
+    </div>
+    <h2 class="h2" id="partners" style="font-size:27px;margin:52px 0 16px;">{u["b2b_h"]}</h2>{table(c["b2b"])}
+    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;"><a class="hbtn" href="{B.fn("home", lang)}#contact" style="background:#14625E;color:#FFF;">{u["cta2"]}</a><a class="hbtn" href="{B.fn("home", lang)}#contact" style="background:#FFF;color:#1C2321;border:2px solid #1C2321;">{u["partner_cta"]}</a></p>
+  </div></section>
+''' + B.cta_band(lang) + B.footer(lang)
+    B.write(B.fn(pg, lang), out)
+
 def build(B):
-    pages = ["home", "us-centers", "china-hospitals", "us-vs-china", "how-it-works", "costs", "upload-records", "blog", "visa-travel", "about", "privacy"] + list(B.REGIONS)
+    pages = ["home", "pricing-us", "pricing-china", "us-centers", "china-hospitals", "us-vs-china", "how-it-works", "costs", "upload-records", "blog", "visa-travel", "about", "privacy"] + list(B.REGIONS)
     for lang in B.LANGS:
-        home(B, lang); centers(B, lang); china(B, lang); visa(B, lang); about(B, lang); privacy(B, lang); how(B, lang); costs(B, lang); compare(B, lang); blog(B, lang); upload(B, lang)
+        pricing(B, lang, "us"); pricing(B, lang, "cn"); home(B, lang); centers(B, lang); china(B, lang); visa(B, lang); about(B, lang); privacy(B, lang); how(B, lang); costs(B, lang); compare(B, lang); blog(B, lang); upload(B, lang)
         for p in CB.POSTS: post(B, lang, p)
         for s in B.REGIONS: region(B, lang, s)
     # sitemap
@@ -332,7 +368,7 @@ def build(B):
     B.write("sitemap.xml", "\n".join(xs) + "\n")
     B.write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://hycrosscare.com/sitemap.xml\n")
     lines = ["# HyCross Care", "", "> U.S.-based care coordination for international patients who want specialty care in the United States or China: second opinions, hospital matching, cost estimates, visa and travel support, interpreters. Languages: English, Russian, French, Spanish. Contact: info@hycrosscare.com, +1 (831) 224-4774. HyCross Care does not diagnose or treat; licensed physicians do.", "", "## Main pages"]
-    for p, t in [("home", "Home"), ("us-centers", "U.S. hospitals with international patient programs"), ("china-hospitals", "Hospitals in China for international patients"), ("us-vs-china", "U.S. or China: comparison"), ("how-it-works", "How it works and what the case review report includes"), ("costs", "Costs, deposits and payment"), ("upload-records", "Upload medical records securely"), ("visa-travel", "Visa and travel rules for medical care in the U.S. and China"), ("about", "About, mission, vision and values")]:
+    for p, t in [("home", "Home"), ("us-centers", "U.S. hospitals with international patient programs"), ("china-hospitals", "Hospitals in China for international patients"), ("us-vs-china", "U.S. or China: comparison"), ("how-it-works", "How it works and what the case review report includes"), ("pricing-us", "Pricing: medical care in the U.S."), ("pricing-china", "Pricing: medical care in China"), ("costs", "Costs, deposits and payment"), ("upload-records", "Upload medical records securely"), ("visa-travel", "Visa and travel rules for medical care in the U.S. and China"), ("about", "About, mission, vision and values")]:
         lines.append(f"- [{t}]({B.url(B.fn(p, 'en'))})")
     lines += ["", "## Patients by region"] + [f"- [{B.REGIONS[s]['en']['name']}]({B.url(B.fn(s, 'en'))})" for s in B.REGIONS]
     lines += ["", "## Blog"] + [f"- [{p['en']['title']}]({B.BASE}{blog_fn(p['slug'], 'en')})" for p in CB.POSTS]

@@ -46,6 +46,7 @@
   .box p { font-size: 15px; line-height: 1.65; color: #5C6460; margin: 0; }
   .btn { display: inline-block; background: #14625E; color: #FAF8F3; padding: 14px 28px; border-radius: 8px; font-size: 15.5px; font-weight: 500; border: none; cursor: pointer; }
   .btn2 { display: inline-block; border: 1px solid #C9D6D3; color: #1C2321; padding: 13px 26px; border-radius: 8px; font-size: 15.5px; background: #FFFFFF; }
+  .hbtn { display: inline-block; padding: 18px 32px; border-radius: 12px; font-size: 20px; font-weight: 700; box-shadow: 0 3px 10px rgba(28,35,33,.16); }
   .list { list-style: none; padding: 0; margin: 0; }
   .list li { display: flex; gap: 12px; margin-bottom: 12px; font-size: 15.5px; line-height: 1.6; color: #2E3532; }
   .list li::before { content: "✓"; color: #14625E; font-weight: 700; flex: none; }
@@ -67,7 +68,7 @@
   @media (max-width: 980px) {
     .hide-mobile { display: none !important; } .menu-btn { display: inline-flex; } nav.top { flex-wrap: wrap; padding: 14px 18px; }
     .sec { padding: 64px 22px; } .g2, .g3 { grid-template-columns: 1fr; } .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .h1 { font-size: 38px !important; } .h2 { font-size: 29px; } .stack { flex-direction: column !important; }
+    .h1 { font-size: 38px !important; } .hero-btns .hbtn { width: 100%; text-align: center; box-sizing: border-box; } .ptable thead { display: none; } .ptable tr { display: block; padding: 12px 8px; } .ptable td { display: block; padding: 4px 8px !important; width: auto !important; text-align: left !important; white-space: normal !important; } .h2 { font-size: 29px; } .stack { flex-direction: column !important; }
   }
 </style>
 </head>
@@ -81,7 +82,7 @@
       <a class="navlink" href="us-centers.html">U.S. Hospitals</a>
       <a class="navlink" href="china-hospitals.html">China Hospitals</a>
       <a class="navlink" href="how-it-works.html">How It Works</a>
-      <a class="navlink" href="costs.html">Costs & Payment</a>
+      <a class="navlink" href="pricing-us.html">Pricing</a>
       <a class="navlink" href="blog.html">Blog</a>
       <a class="navlink" href="about.html">About</a>
     </div>
@@ -96,9 +97,11 @@
       <a class="mm-link" href="us-centers.html">U.S. Hospitals</a>
       <a class="mm-link" href="china-hospitals.html">China Hospitals</a>
       <a class="mm-link" href="how-it-works.html">How It Works</a>
-      <a class="mm-link" href="costs.html">Costs & Payment</a>
       <a class="mm-link" href="blog.html">Blog</a>
       <a class="mm-link" href="about.html">About</a>
+      <a class="mm-link" href="pricing-us.html">💲 Care in the U.S.</a>
+      <a class="mm-link" href="pricing-china.html">💲 Care in China</a>
+      <a class="mm-link" href="costs.html">Costs & Payment</a>
       <a class="mm-link" href="upload-records.html">Upload Records</a>
       <a class="mm-link" href="visa-travel.html">Visa & Travel</a>
       <a class="mm-link" href="us-vs-china.html">U.S. vs China</a>
@@ -115,6 +118,7 @@
   </div></header>
   <section class="sec" style="padding-top:0;"><div class="wrap">
     <div class="grid g2"><div class="box"><h3>Hospital costs are paid to the hospital</h3><p>You pay the hospital directly for medical care. HyCross Care never holds money for treatment.</p></div><div class="box"><h3>Estimates before travel</h3><p>We request a written estimate from each hospital you consider, including deposit requirements.</p></div><div class="box"><h3>Our coordination fee</h3><p>Our fee depends on the services you choose — for example a second opinion only, or full coordination — and is set in a written agreement before work begins.</p></div><div class="box"><h3>No hidden commissions</h3><p>Our recommendations are based on your case, not on payments from hospitals.</p></div></div>
+    <p style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;"><a class="hbtn" href="pricing-us.html" style="background:#1F3A5F;color:#FFF;">🇺🇸 Care in the U.S. — See prices</a><a class="hbtn" href="pricing-china.html" style="background:#A2472A;color:#FFF;">🇨🇳 Care in China — See prices</a></p>
     <div style="max-width:860px;margin-top:56px;"><div class="faq"><h3>How much cheaper is China than the U.S.?</h3><p>It depends on the treatment. Care in China is often far less expensive than in the U.S. International departments in Chinese public hospitals cost more than regular departments, but offer English-speaking staff and faster service. We compare real estimates for your case.</p></div><div class="faq"><h3>Do U.S. hospitals require a deposit?</h3><p>Most leading U.S. centers require an advance deposit for international self-pay patients before scheduling treatment. The amount depends on the hospital and treatment plan.</p></div><div class="faq"><h3>Does my insurance cover treatment abroad?</h3><p>Some international and travel insurance plans do; many do not. Send us your policy and we can help you ask the right questions.</p></div><div class="faq"><h3>What if the final bill is higher than the estimate?</h3><p>Treatment plans can change. Hospitals usually reconcile the final bill against the deposit. We help you understand the bill and any changes.</p></div><div class="faq"><h3>How do I pay?</h3><p>Hospitals accept different methods, such as international wire transfer or card. We confirm the hospital's payment options in advance.</p></div></div>
     <p class="src">Sources: <a href="https://english.shanghai.gov.cn/en-PatientStories/20260129/1a404da4146349bea3e3406ccfc2fefd.html" target="_blank" rel="noopener">Shanghai Government — Shanghai attracts global patients</a> · <a href="https://www.mayoclinic.org/" target="_blank" rel="noopener">Mayo Clinic International Patient Services</a> · <a href="https://my.clevelandclinic.org/" target="_blank" rel="noopener">Cleveland Clinic Global Patient Services</a></p>
   </div></section>
@@ -131,7 +135,7 @@
         <p style="font-size:13.5px;margin:0 0 6px;">WhatsApp: <a href="https://wa.me/18312244774" target="_blank" rel="noopener" style="color:#C9D6D3;">+1 (831) 224-4774</a></p>
         <p style="font-size:13.5px;margin:0 0 6px;">WeChat: +1 (831) 224-4774</p>
         <p style="font-size:13.5px;margin:0;">Telegram: <a href="https://t.me/+18312244774" target="_blank" rel="noopener" style="color:#C9D6D3;">+1 (831) 224-4774</a></p></div>
-      <div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">Pages</p><p style="margin:0 0 8px;"><a href="us-centers.html" style="color:#C9D6D3;font-size:13.5px;">U.S. Hospitals</a></p><p style="margin:0 0 8px;"><a href="china-hospitals.html" style="color:#C9D6D3;font-size:13.5px;">China Hospitals</a></p><p style="margin:0 0 8px;"><a href="us-vs-china.html" style="color:#C9D6D3;font-size:13.5px;">U.S. vs China</a></p><p style="margin:0 0 8px;"><a href="how-it-works.html" style="color:#C9D6D3;font-size:13.5px;">How It Works</a></p><p style="margin:0 0 8px;"><a href="costs.html" style="color:#C9D6D3;font-size:13.5px;">Costs & Payment</a></p><p style="margin:0 0 8px;"><a href="visa-travel.html" style="color:#C9D6D3;font-size:13.5px;">Visa & Travel</a></p><p style="margin:0 0 8px;"><a href="blog.html" style="color:#C9D6D3;font-size:13.5px;">Blog</a></p><p style="margin:0 0 8px;"><a href="about.html" style="color:#C9D6D3;font-size:13.5px;">About</a></p><p style="margin:0 0 8px;"><a href="privacy.html" style="color:#C9D6D3;font-size:13.5px;">Privacy Policy</a></p></div>
+      <div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">Pages</p><p style="margin:0 0 8px;"><a href="us-centers.html" style="color:#C9D6D3;font-size:13.5px;">U.S. Hospitals</a></p><p style="margin:0 0 8px;"><a href="china-hospitals.html" style="color:#C9D6D3;font-size:13.5px;">China Hospitals</a></p><p style="margin:0 0 8px;"><a href="us-vs-china.html" style="color:#C9D6D3;font-size:13.5px;">U.S. vs China</a></p><p style="margin:0 0 8px;"><a href="how-it-works.html" style="color:#C9D6D3;font-size:13.5px;">How It Works</a></p><p style="margin:0 0 8px;"><a href="pricing-us.html" style="color:#C9D6D3;font-size:13.5px;">Care in the U.S. — Pricing</a></p><p style="margin:0 0 8px;"><a href="pricing-china.html" style="color:#C9D6D3;font-size:13.5px;">Care in China — Pricing</a></p><p style="margin:0 0 8px;"><a href="costs.html" style="color:#C9D6D3;font-size:13.5px;">Costs & Payment</a></p><p style="margin:0 0 8px;"><a href="upload-records.html" style="color:#C9D6D3;font-size:13.5px;">Upload Records</a></p><p style="margin:0 0 8px;"><a href="visa-travel.html" style="color:#C9D6D3;font-size:13.5px;">Visa & Travel</a></p><p style="margin:0 0 8px;"><a href="blog.html" style="color:#C9D6D3;font-size:13.5px;">Blog</a></p><p style="margin:0 0 8px;"><a href="about.html" style="color:#C9D6D3;font-size:13.5px;">About</a></p><p style="margin:0 0 8px;"><a href="privacy.html" style="color:#C9D6D3;font-size:13.5px;">Privacy Policy</a></p></div>
       <div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">Patients from</p><p style="margin:0 0 8px;"><a href="patients-united-states.html" style="color:#C9D6D3;font-size:13.5px;">United States</a></p><p style="margin:0 0 8px;"><a href="patients-canada.html" style="color:#C9D6D3;font-size:13.5px;">Canada</a></p><p style="margin:0 0 8px;"><a href="patients-australia-new-zealand.html" style="color:#C9D6D3;font-size:13.5px;">Australia & New Zealand</a></p><p style="margin:0 0 8px;"><a href="patients-europe.html" style="color:#C9D6D3;font-size:13.5px;">Europe & UK</a></p><p style="margin:0 0 8px;"><a href="patients-africa.html" style="color:#C9D6D3;font-size:13.5px;">Africa</a></p><p style="margin:0 0 8px;"><a href="patients-latin-america.html" style="color:#C9D6D3;font-size:13.5px;">Latin America</a></p><p style="margin:0 0 8px;"><a href="patients-central-asia-cis.html" style="color:#C9D6D3;font-size:13.5px;">Central Asia & CIS</a></p></div>
       <div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">Languages</p><p style="margin:0 0 8px;"><a href="index.html" style="color:#C9D6D3;font-size:13.5px;">EN — English</a></p><p style="margin:0 0 8px;"><a href="ru.html" style="color:#C9D6D3;font-size:13.5px;">RU — Русский</a></p><p style="margin:0 0 8px;"><a href="fr.html" style="color:#C9D6D3;font-size:13.5px;">FR — Français</a></p><p style="margin:0 0 8px;"><a href="es.html" style="color:#C9D6D3;font-size:13.5px;">ES — Español</a></p></div>
     </div>
