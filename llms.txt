@@ -1,0 +1,24 @@
+# HyCross Care
+
+> U.S.-based care coordination for international patients who want specialty care in the United States or China: second opinions, hospital matching, cost estimates, visa and travel support, interpreters. Languages: English, Russian, French, Spanish. Contact: info@hycrosscare.com, +1 (831) 224-4774. HyCross Care does not diagnose or treat; licensed physicians do.
+
+## Main pages
+- [Home](https://hycrosscare.com/)
+- [U.S. hospitals with international patient programs](https://hycrosscare.com/us-centers.html)
+- [Hospitals in China for international patients](https://hycrosscare.com/china-hospitals.html)
+- [Visa and travel rules for medical care in the U.S. and China](https://hycrosscare.com/visa-travel.html)
+- [About, mission, vision and values](https://hycrosscare.com/about.html)
+
+## Patients by region
+- [United States](https://hycrosscare.com/patients-united-states.html)
+- [Canada](https://hycrosscare.com/patients-canada.html)
+- [Australia & New Zealand](https://hycrosscare.com/patients-australia-new-zealand.html)
+- [Europe & UK](https://hycrosscare.com/patients-europe.html)
+- [Africa](https://hycrosscare.com/patients-africa.html)
+- [Latin America](https://hycrosscare.com/patients-latin-america.html)
+- [Central Asia & CIS](https://hycrosscare.com/patients-central-asia-cis.html)
+
+## Other languages
+- Russian: https://hycrosscare.com/ru.html
+- French: https://hycrosscare.com/fr.html
+- Spanish: https://hycrosscare.com/es.html
