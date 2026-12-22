@@ -342,7 +342,7 @@ def pricing(B, lang, which):
       <div class="box"><h3>{u["pay_h"]}</h3><ul class="list" style="margin-top:12px;">{li(c["pay"])}</ul></div>
     </div>
     <h2 class="h2" id="partners" style="font-size:27px;margin:52px 0 16px;">{u["b2b_h"]}</h2>{table(c["b2b"])}
-    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;"><a class="hbtn" href="{B.fn("home", lang)}#contact" style="background:#14625E;color:#FFF;">{u["cta2"]}</a><a class="hbtn" href="{B.fn("home", lang)}#contact" style="background:#FFF;color:#1C2321;border:2px solid #1C2321;">{u["partner_cta"]}</a></p>
+    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;"><a class="hbtn" href="{B.fn("home", lang)}#contact" style="background:#14625E;color:#FFF;">{u["cta2"] if which == "us" else u["cta2_cn"]}</a><a class="hbtn" href="{B.fn("home", lang)}#contact" style="background:#FFF;color:#1C2321;border:2px solid #1C2321;">{u["partner_cta"]}</a></p>
   </div></section>
 ''' + B.cta_band(lang) + B.footer(lang)
     B.write(B.fn(pg, lang), out)
