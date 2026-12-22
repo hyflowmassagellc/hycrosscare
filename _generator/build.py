@@ -105,7 +105,7 @@ def nav(lang, page):
     desk = "\n".join(f'      <a class="navlink" href="{h}">{t}</a>' for h, t in links)
     sw = ' <span style="color:#C9CFCB;">/</span> '.join(
         (f'<span style="color:#14625E;font-weight:600;">{LANGNAME[l]}</span>' if l == lang else f'<a class="navlink" style="font-size:12.5px;color:#7A817E;" href="{fn(page, l)}">{LANGNAME[l]}</a>') for l in LANGS)
-    mlinks = "\n".join(f'      <a class="mm-link" href="{h}">{t}</a>' for h, t in [(H, u["n_home"])] + links + [(fn("visa-travel", lang), u["n_visa"]), (fn("us-vs-china", lang), u["n_compare"]), (f"{H}#regions", u["n_regions"]), (f"{H}#faq", u["n_faq"]), (fn("privacy", lang), u["n_privacy"])])
+    mlinks = "\n".join(f'      <a class="mm-link" href="{h}">{t}</a>' for h, t in [(H, u["n_home"])] + links + [(fn("upload-records", lang), u["n_upload"]), (fn("visa-travel", lang), u["n_visa"]), (fn("us-vs-china", lang), u["n_compare"]), (f"{H}#regions", u["n_regions"]), (f"{H}#faq", u["n_faq"]), (fn("privacy", lang), u["n_privacy"])])
     return f'''  <nav class="top">
     <a href="{H}" style="display:flex;align-items:center;gap:10px;">
       <span style="width:30px;height:30px;border-radius:8px;background:#14625E;display:inline-flex;align-items:center;justify-content:center;">{LOGO}</span>

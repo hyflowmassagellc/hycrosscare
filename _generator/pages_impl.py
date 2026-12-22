@@ -74,7 +74,8 @@ def home(B, lang):
       <p style="margin-top:26px;font-size:15.5px;line-height:1.9;"><a href="mailto:info@hycrosscare.com">info@hycrosscare.com</a><br><a href="tel:+18312244774">+1 (831) 224-4774</a><br>
         WhatsApp: <a href="https://wa.me/18312244774" target="_blank" rel="noopener">+1 (831) 224-4774</a><br>
         WeChat: +1 (831) 224-4774<br>
-        Telegram: <a href="https://t.me/+18312244774" target="_blank" rel="noopener">+1 (831) 224-4774</a></p></div>
+        Telegram: <a href="https://t.me/+18312244774" target="_blank" rel="noopener">+1 (831) 224-4774</a></p>
+      <p style="margin-top:22px;"><a class="btn2" href="{B.fn("upload-records", lang)}">🔒 {B.UI[lang]["n_upload"]}</a></p></div>
     <form id="inquiry" class="box" style="display:grid;gap:16px;">
       <input type="hidden" name="access_key" value="{B.KEY}">
       <input type="hidden" name="subject" value="New case review request – HyCross Care ({lang.upper()})">
@@ -216,7 +217,7 @@ def how(B, lang):
     <h2 class="h2" style="font-size:30px;">{c["t_h"]}</h2><div class="grid g4" style="margin-top:20px;">{tl}</div>
     <div class="grid g2" style="margin-top:48px;">
       <div class="box" style="border-top:4px solid #14625E;"><h3>{c["r_h"]}</h3><ul class="list" style="margin-top:14px;">{li(c["report"])}</ul></div>
-      <div class="box" style="border-top:4px solid #A2472A;"><h3>{c["s_h"]}</h3><ul class="list" style="margin-top:14px;">{li(c["secure"])}</ul></div>
+      <div class="box" style="border-top:4px solid #A2472A;"><h3>{c["s_h"]}</h3><ul class="list" style="margin-top:14px;">{li(c["secure"])}</ul><p style="margin-top:16px;"><a class="btn" href="{B.fn("upload-records", lang)}">🔒 {B.UI[lang]["n_upload"]}</a></p></div>
     </div>
     <div class="box" style="margin-top:24px;"><h3>{c["d_h"]}</h3><ul class="list" style="margin-top:14px;">{li(c["during"])}</ul></div>
   </div></section>
@@ -289,10 +290,31 @@ def post(B, lang, p):
 ''' + B.cta_band(lang) + B.footer(lang)
     B.write(f, out)
 
+def upload(B, lang):
+    c = CM.UPLOAD[lang]
+    li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
+    steps = "".join(f'<div class="box"><div style="font-family:Fraunces,serif;font-size:28px;color:#14625E;margin-bottom:8px;">{i+1:02d}</div><p>{x}</p></div>' for i, x in enumerate(c["how"]))
+    out = B.head(lang, "upload-records", c["title"], c["desc"], org_ld(B, lang, c["desc"])) + B.nav(lang, "upload-records") + f'''  <header class="sec" style="padding-top:80px;padding-bottom:40px;"><div class="wrap">
+    <p class="eyebrow">{c["eyebrow"]}</p><h1 class="h1" style="font-size:46px;line-height:1.1;max-width:820px;margin-bottom:18px;">{c["h1"]}</h1>
+    <p class="lead" style="max-width:760px;">{c["lead"]}</p>
+    <p style="margin-top:28px;"><a class="btn" href="{CM.UPLOAD_URL}" target="_blank" rel="noopener" style="font-size:17px;padding:16px 30px;">🔒 {c["btn"]}</a></p>
+    <p style="font-size:14px;color:#5C6460;margin-top:14px;">{c["fill_first"]} <a href="{B.fn("home", lang)}#contact">→</a></p>
+  </div></header>
+  <section class="sec" style="padding-top:0;"><div class="wrap">
+    <h2 class="h2" style="font-size:28px;">{c["how_h"]}</h2><div class="grid g4" style="margin-top:20px;">{steps}</div>
+    <div class="grid g3" style="margin-top:40px;">
+      <div class="box"><h3>{c["what_h"]}</h3><ul class="list" style="margin-top:12px;">{li(c["what"])}</ul></div>
+      <div class="box"><h3>{c["tips_h"]}</h3><ul class="list" style="margin-top:12px;">{li(c["tips"])}</ul></div>
+      <div class="box" style="border-top:4px solid #14625E;"><h3>{c["priv_h"]}</h3><ul class="list" style="margin-top:12px;">{li(c["priv"])}</ul><p style="margin-top:12px;"><a href="{B.fn("privacy", lang)}">{B.UI[lang]["n_privacy"]} →</a></p></div>
+    </div>
+  </div></section>
+''' + B.footer(lang)
+    B.write(B.fn("upload-records", lang), out)
+
 def build(B):
-    pages = ["home", "us-centers", "china-hospitals", "us-vs-china", "how-it-works", "costs", "blog", "visa-travel", "about", "privacy"] + list(B.REGIONS)
+    pages = ["home", "us-centers", "china-hospitals", "us-vs-china", "how-it-works", "costs", "upload-records", "blog", "visa-travel", "about", "privacy"] + list(B.REGIONS)
     for lang in B.LANGS:
-        home(B, lang); centers(B, lang); china(B, lang); visa(B, lang); about(B, lang); privacy(B, lang); how(B, lang); costs(B, lang); compare(B, lang); blog(B, lang)
+        home(B, lang); centers(B, lang); china(B, lang); visa(B, lang); about(B, lang); privacy(B, lang); how(B, lang); costs(B, lang); compare(B, lang); blog(B, lang); upload(B, lang)
         for p in CB.POSTS: post(B, lang, p)
         for s in B.REGIONS: region(B, lang, s)
     # sitemap
@@ -310,7 +332,7 @@ def build(B):
     B.write("sitemap.xml", "\n".join(xs) + "\n")
     B.write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://hycrosscare.com/sitemap.xml\n")
     lines = ["# HyCross Care", "", "> U.S.-based care coordination for international patients who want specialty care in the United States or China: second opinions, hospital matching, cost estimates, visa and travel support, interpreters. Languages: English, Russian, French, Spanish. Contact: info@hycrosscare.com, +1 (831) 224-4774. HyCross Care does not diagnose or treat; licensed physicians do.", "", "## Main pages"]
-    for p, t in [("home", "Home"), ("us-centers", "U.S. hospitals with international patient programs"), ("china-hospitals", "Hospitals in China for international patients"), ("us-vs-china", "U.S. or China: comparison"), ("how-it-works", "How it works and what the case review report includes"), ("costs", "Costs, deposits and payment"), ("visa-travel", "Visa and travel rules for medical care in the U.S. and China"), ("about", "About, mission, vision and values")]:
+    for p, t in [("home", "Home"), ("us-centers", "U.S. hospitals with international patient programs"), ("china-hospitals", "Hospitals in China for international patients"), ("us-vs-china", "U.S. or China: comparison"), ("how-it-works", "How it works and what the case review report includes"), ("costs", "Costs, deposits and payment"), ("upload-records", "Upload medical records securely"), ("visa-travel", "Visa and travel rules for medical care in the U.S. and China"), ("about", "About, mission, vision and values")]:
         lines.append(f"- [{t}]({B.url(B.fn(p, 'en'))})")
     lines += ["", "## Patients by region"] + [f"- [{B.REGIONS[s]['en']['name']}]({B.url(B.fn(s, 'en'))})" for s in B.REGIONS]
     lines += ["", "## Blog"] + [f"- [{p['en']['title']}]({B.BASE}{blog_fn(p['slug'], 'en')})" for p in CB.POSTS]
