@@ -63,6 +63,7 @@ CSS = """
   .wa { position: fixed; right: 22px; bottom: 22px; width: 56px; height: 56px; border-radius: 999px; background: #14625E; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.18); z-index: 30; }
   @media (min-width: 1241px) { .mobile-menu { display: none !important; } }
   @media (max-width: 1240px) { .hide-mobile { display: none !important; } .menu-btn { display: inline-flex; } nav.top { flex-wrap: wrap; } }
+  @media (max-width: 1440px) { nav.top a.btn.hide-mobile { display: none !important; } }
   @media (max-width: 980px) {
     .hide-mobile { display: none !important; } .menu-btn { display: inline-flex; } nav.top { flex-wrap: wrap; padding: 14px 18px; }
     .sec { padding: 64px 22px; } .g2, .g3 { grid-template-columns: 1fr; } .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -106,7 +107,8 @@ def nav(lang, page):
     u = UI[lang]; H = fn("home", lang)
     links = [(fn('us-centers', lang), u["n_centers"]), (fn("china-hospitals", lang), u["n_china"]), (fn("how-it-works", lang), u["n_how"]),
              (fn("pricing-us", lang), u["n_pricing"]), (fn("blog", lang), u["n_blog"]), (fn("about", lang), u["n_about"])]
-    desk = "\n".join(f'      <a class="navlink" href="{h}">{t}</a>' for h, t in links)
+    cur = fn(page, lang)
+    desk = "\n".join(f'      <a class="navlink" href="{h}"' + (' style="color:#14625E;font-weight:600;"' if h == cur else '') + f'>{t}</a>' for h, t in [(H, u["n_home"])] + links)
     sw = ' <span style="color:#C9CFCB;">/</span> '.join(
         (f'<span style="color:#14625E;font-weight:600;">{LANGNAME[l]}</span>' if l == lang else f'<a class="navlink" style="font-size:12.5px;color:#7A817E;" href="{fn(page, l)}">{LANGNAME[l]}</a>') for l in LANGS)
     mlinks = "\n".join(f'      <a class="mm-link" href="{h}">{t}</a>' for h, t in [(H, u["n_home"])] + [x for x in links if "pricing" not in x[0]] + [(fn("pricing-us", lang), "💲 " + u["n_p_us"]), (fn("pricing-china", lang), "💲 " + u["n_p_cn"]), (fn("costs", lang), u["n_costs"]), (fn("upload-records", lang), u["n_upload"]), (fn("visa-travel", lang), u["n_visa"]), (fn("us-vs-china", lang), u["n_compare"]), (f"{H}#regions", u["n_regions"]), (f"{H}#faq", u["n_faq"]), (fn("privacy", lang), u["n_privacy"]), (fn("terms", lang), u["n_terms"])])
@@ -120,7 +122,7 @@ def nav(lang, page):
     </div>
     <div style="display:flex;align-items:center;gap:16px;">
       <span class="hide-mobile" style="font-size:12.5px;white-space:nowrap;">{sw}</span>
-      <a class="btn hide-mobile" href="{H}#contact" style="padding:10px 18px;font-size:14px;">{u["cta"]}</a>
+      <a class="btn hide-mobile" href="{H}#contact" style="padding:10px 18px;font-size:14px;white-space:nowrap;">{u["cta"]}</a>
       <button type="button" class="menu-btn" aria-label="{u["menu"]}" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2321" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div id="mobile-menu" class="mobile-menu" hidden>
