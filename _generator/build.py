@@ -11,6 +11,8 @@ import content_pricing as _PR
 for _l in UI: UI[_l].update(UI_ADD[_l]); UI[_l]["n_pricing"] = _PR.UI[_l]["n_pricing"]; UI[_l]["n_p_us"] = _PR.UI[_l]["tab_us"]; UI[_l]["n_p_cn"] = _PR.UI[_l]["tab_cn"]
 import content_terms as _CT
 for _l in UI: UI[_l]["n_terms"] = _CT.TERMS[_l]["n"]
+import content_sample as _CS
+for _l in UI: UI[_l]["n_sample"] = _CS.L[_l]["nav"]
 
 ROOT = sys.argv[1]
 BASE = "https://hycrosscare.com/"
@@ -111,7 +113,7 @@ def nav(lang, page):
     desk = "\n".join(f'      <a class="navlink" href="{h}"' + (' style="color:#14625E;font-weight:600;"' if h == cur else '') + f'>{t}</a>' for h, t in [(H, u["n_home"])] + links)
     sw = ' <span style="color:#C9CFCB;">/</span> '.join(
         (f'<span style="color:#14625E;font-weight:600;">{LANGNAME[l]}</span>' if l == lang else f'<a class="navlink" style="font-size:12.5px;color:#7A817E;" href="{fn(page, l)}">{LANGNAME[l]}</a>') for l in LANGS)
-    mlinks = "\n".join(f'      <a class="mm-link" href="{h}">{t}</a>' for h, t in [(H, u["n_home"])] + [x for x in links if "pricing" not in x[0]] + [(fn("pricing-us", lang), "💲 " + u["n_p_us"]), (fn("pricing-china", lang), "💲 " + u["n_p_cn"]), (fn("costs", lang), u["n_costs"]), (fn("upload-records", lang), u["n_upload"]), (fn("visa-travel", lang), u["n_visa"]), (fn("us-vs-china", lang), u["n_compare"]), (f"{H}#regions", u["n_regions"]), (f"{H}#faq", u["n_faq"]), (fn("privacy", lang), u["n_privacy"]), (fn("terms", lang), u["n_terms"])])
+    mlinks = "\n".join(f'      <a class="mm-link" href="{h}">{t}</a>' for h, t in [(H, u["n_home"])] + [x for x in links if "pricing" not in x[0]] + [(fn("pricing-us", lang), "💲 " + u["n_p_us"]), (fn("pricing-china", lang), "💲 " + u["n_p_cn"]), (fn("costs", lang), u["n_costs"]), (fn("sample-report", lang), "📄 " + u["n_sample"]), (fn("upload-records", lang), u["n_upload"]), (fn("visa-travel", lang), u["n_visa"]), (fn("us-vs-china", lang), u["n_compare"]), (f"{H}#regions", u["n_regions"]), (f"{H}#faq", u["n_faq"]), (fn("privacy", lang), u["n_privacy"]), (fn("terms", lang), u["n_terms"])])
     return f'''  <nav class="top">
     <a href="{H}" style="display:flex;align-items:center;gap:10px;">
       <span style="width:30px;height:30px;border-radius:8px;background:#14625E;display:inline-flex;align-items:center;justify-content:center;">{LOGO}</span>
@@ -135,7 +137,7 @@ def nav(lang, page):
 
 def footer(lang):
     u = UI[lang]; H = fn("home", lang)
-    pages = [(fn("us-centers", lang), u["n_centers"]), (fn("china-hospitals", lang), u["n_china"]), (fn("us-vs-china", lang), u["n_compare"]), (fn("how-it-works", lang), u["n_how"]), (fn("pricing-us", lang), u["n_p_us"] + " — " + u["n_pricing"]), (fn("pricing-china", lang), u["n_p_cn"] + " — " + u["n_pricing"]), (fn("costs", lang), u["n_costs"]), (fn("upload-records", lang), u["n_upload"]), (fn("visa-travel", lang), u["n_visa"]), (fn("blog", lang), u["n_blog"]), (fn("about", lang), u["n_about"]), (fn("privacy", lang), u["n_privacy"]), (fn("terms", lang), u["n_terms"])]
+    pages = [(fn("us-centers", lang), u["n_centers"]), (fn("china-hospitals", lang), u["n_china"]), (fn("us-vs-china", lang), u["n_compare"]), (fn("how-it-works", lang), u["n_how"]), (fn("pricing-us", lang), u["n_p_us"] + " — " + u["n_pricing"]), (fn("pricing-china", lang), u["n_p_cn"] + " — " + u["n_pricing"]), (fn("costs", lang), u["n_costs"]), (fn("upload-records", lang), u["n_upload"]), (fn("sample-report", lang), u["n_sample"]), (fn("visa-travel", lang), u["n_visa"]), (fn("blog", lang), u["n_blog"]), (fn("about", lang), u["n_about"]), (fn("privacy", lang), u["n_privacy"]), (fn("terms", lang), u["n_terms"])]
     regs = [(fn(r, lang), REGIONS[r][lang]["name"]) for r in REGIONS]
     col = lambda t, items: f'<div><p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FA39E;margin:0 0 14px;">{t}</p>' + "".join(f'<p style="margin:0 0 8px;"><a href="{h}" style="color:#C9D6D3;font-size:13.5px;">{x}</a></p>' for h, x in items) + "</div>"
     return f'''  <footer style="background:#1C2321;color:#9FB0AC;padding:56px 56px 32px;">

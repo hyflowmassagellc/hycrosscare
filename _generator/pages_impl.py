@@ -190,6 +190,15 @@ def privacy(B, lang):
 ''' + B.footer(lang)
     B.write(B.fn("privacy", lang), out)
 
+def sample(B, lang):
+    t = CS.L[lang]
+    out = B.head(lang, "sample-report", t["title"] + " — HyCross Care", t["lead"], org_ld(B, lang, t["lead"])) + B.nav(lang, "sample-report") + B.page_header(t["eyebrow"], t["h1"], t["lead"], B.UI[lang]["cta"], lang) + f'''  <section class="sec" style="padding-top:0;"><div class="wrap" style="max-width:1000px;">
+    {CS.report_html("hycross", lang)}
+    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;"><a class="hbtn" href="{B.fn("home", lang)}#contact" style="background:#14625E;color:#FFF;">{t["cta"]}</a><a class="hbtn" href="{B.fn("pricing-us", lang)}" style="background:#1F3A5F;color:#FFF;">🇺🇸 {PR.UI[lang]["tab_us"]}</a><a class="hbtn" href="{B.fn("pricing-china", lang)}" style="background:#A2472A;color:#FFF;">🇨🇳 {PR.UI[lang]["tab_cn"]}</a></p>
+  </div></section>
+''' + B.cta_band(lang) + B.footer(lang)
+    B.write(B.fn("sample-report", lang), out)
+
 def terms(B, lang):
     p = CT.TERMS[lang]
     body = "".join(f"<h2>{t}</h2><p>{x}</p>" for t, x in p["sections"])
@@ -224,7 +233,7 @@ def how(B, lang):
     out = B.head(lang, "how-it-works", c["title"], c["desc"], org_ld(B, lang, c["desc"])) + B.nav(lang, "how-it-works") + B.page_header(c["eyebrow"], c["h1"], c["lead"], B.UI[lang]["cta"], lang) + f'''  <section class="sec" style="padding-top:0;"><div class="wrap">
     <h2 class="h2" style="font-size:30px;">{c["t_h"]}</h2><div class="grid g4" style="margin-top:20px;">{tl}</div>
     <div class="grid g2" style="margin-top:48px;">
-      <div class="box" style="border-top:4px solid #14625E;"><h3>{c["r_h"]}</h3><ul class="list" style="margin-top:14px;">{li(c["report"])}</ul></div>
+      <div class="box" style="border-top:4px solid #14625E;"><h3>{c["r_h"]}</h3><ul class="list" style="margin-top:14px;">{li(c["report"])}</ul><p style="margin-top:16px;"><a href="{B.fn("sample-report", lang)}" style="font-weight:700;">📄 {CS.L[lang]["see"]} →</a></p></div>
       <div class="box" style="border-top:4px solid #A2472A;"><h3>{c["s_h"]}</h3><ul class="list" style="margin-top:14px;">{li(c["secure"])}</ul><p style="margin-top:16px;"><a class="btn" href="{B.fn("upload-records", lang)}">🔒 {B.UI[lang]["n_upload"]}</a></p></div>
     </div>
     <div class="box" style="margin-top:24px;"><h3>{c["d_h"]}</h3><ul class="list" style="margin-top:14px;">{li(c["during"])}</ul></div>
@@ -261,6 +270,7 @@ def compare(B, lang):
 import content_blog as CB
 import content_pricing as PR
 import content_terms as CT
+import content_sample as CS
 def blog_fn(slug, lang): return f"blog-{slug}.html" if lang == "en" else f"blog-{slug}-{lang}.html"
 def blog(B, lang):
     u = CB.BLOG_UI[lang]
@@ -340,7 +350,7 @@ def pricing(B, lang, which):
     if which == "us":
         wh, wl, wp = PR.WHY[lang]
         why = f'<div class="box" style="margin-top:28px;border-top:4px solid #14625E;"><h3 style="font-size:24px;">{wh}</h3><p style="margin:10px 0 14px;">{wl}</p><ul class="list">{li(wp)}</ul></div>'
-    out = B.head(lang, pg, c["title"], c["desc"], org_ld(B, lang, c["desc"])) + B.nav(lang, pg) + f'''  <header class="sec" style="padding-bottom:20px;"><div class="wrap">
+    out = B.head(lang, pg, c["title"], c["desc"], [org_ld(B, lang, c["desc"]), B.faq_ld(CS.FAQ["hycross"][lang])]) + B.nav(lang, pg) + f'''  <header class="sec" style="padding-bottom:20px;"><div class="wrap">
     <p class="eyebrow" style="color:{col};">{c["eyebrow"]}</p>
     <h1 class="h1" style="font-size:48px;line-height:1.1;max-width:880px;margin-bottom:18px;">{c["h1"]}</h1>
     <p class="lead" style="font-size:18.5px;">{c["lead"]}</p>{tabs}
@@ -354,16 +364,18 @@ def pricing(B, lang, which):
       <div class="box"><h3>{u["not_h"]}</h3><ul class="list no" style="margin-top:12px;">{li(c["not_inc"])}</ul></div>
       <div class="box"><h3>{u["pay_h"]}</h3><ul class="list" style="margin-top:12px;">{li(c["pay"])}</ul><p style="margin-top:12px;"><a href="{B.fn("terms", lang)}" style="font-weight:600;">{CT.TERMS[lang]["h1"]} →</a></p></div>
     </div>
+    <p style="margin-top:22px;"><a href="{B.fn("sample-report", lang)}" style="font-weight:700;font-size:17px;">📄 {CS.L[lang]["see"]} →</a></p>
     <h2 class="h2" id="partners" style="font-size:27px;margin:52px 0 16px;">{u["b2b_h"]}</h2>{table(c["b2b"])}
+    <h2 class="h2" style="font-size:27px;margin:52px 0 16px;">{CS.FAQ_H[lang]}</h2><div style="max-width:860px;">{B.faq_block(CS.FAQ["hycross"][lang])}</div>
     <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;"><a class="hbtn" href="{B.fn("home", lang)}#contact" style="background:#14625E;color:#FFF;">{u["cta2"] if which == "us" else u["cta2_cn"]}</a><a class="hbtn" href="{B.fn("home", lang)}#contact" style="background:#FFF;color:#1C2321;border:2px solid #1C2321;">{u["partner_cta"]}</a></p>
   </div></section>
 ''' + B.cta_band(lang) + B.footer(lang)
     B.write(B.fn(pg, lang), out)
 
 def build(B):
-    pages = ["home", "pricing-us", "pricing-china", "us-centers", "china-hospitals", "us-vs-china", "how-it-works", "costs", "upload-records", "blog", "visa-travel", "about", "privacy", "terms"] + list(B.REGIONS)
+    pages = ["home", "pricing-us", "pricing-china", "us-centers", "china-hospitals", "us-vs-china", "how-it-works", "costs", "upload-records", "blog", "visa-travel", "about", "privacy", "terms", "sample-report"] + list(B.REGIONS)
     for lang in B.LANGS:
-        pricing(B, lang, "us"); pricing(B, lang, "cn"); terms(B, lang); home(B, lang); centers(B, lang); china(B, lang); visa(B, lang); about(B, lang); privacy(B, lang); how(B, lang); costs(B, lang); compare(B, lang); blog(B, lang); upload(B, lang)
+        pricing(B, lang, "us"); pricing(B, lang, "cn"); terms(B, lang); sample(B, lang); home(B, lang); centers(B, lang); china(B, lang); visa(B, lang); about(B, lang); privacy(B, lang); how(B, lang); costs(B, lang); compare(B, lang); blog(B, lang); upload(B, lang)
         for p in CB.POSTS: post(B, lang, p)
         for s in B.REGIONS: region(B, lang, s)
     # sitemap
@@ -381,7 +393,7 @@ def build(B):
     B.write("sitemap.xml", "\n".join(xs) + "\n")
     B.write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://hycrosscare.com/sitemap.xml\n")
     lines = ["# HyCross Care", "", "> U.S.-based care coordination for international patients who want specialty care in the United States or China: second opinions, hospital matching, cost estimates, visa and travel support, interpreters. Languages: English, Russian, French, Spanish. Contact: info@hycrosscare.com, +1 (831) 224-4774. HyCross Care does not diagnose or treat; licensed physicians do.", "", "## Main pages"]
-    for p, t in [("home", "Home"), ("us-centers", "U.S. hospitals with international patient programs"), ("china-hospitals", "Hospitals in China for international patients"), ("us-vs-china", "U.S. or China: comparison"), ("how-it-works", "How it works and what the case review report includes"), ("pricing-us", "Pricing: medical care in the U.S."), ("pricing-china", "Pricing: medical care in China"), ("costs", "Costs, deposits and payment"), ("upload-records", "Upload medical records securely"), ("visa-travel", "Visa and travel rules for medical care in the U.S. and China"), ("about", "About, mission, vision and values"), ("terms", "Terms of service and refund policy")]:
+    for p, t in [("home", "Home"), ("us-centers", "U.S. hospitals with international patient programs"), ("china-hospitals", "Hospitals in China for international patients"), ("us-vs-china", "U.S. or China: comparison"), ("how-it-works", "How it works and what the case review report includes"), ("pricing-us", "Pricing: medical care in the U.S."), ("pricing-china", "Pricing: medical care in China"), ("costs", "Costs, deposits and payment"), ("upload-records", "Upload medical records securely"), ("visa-travel", "Visa and travel rules for medical care in the U.S. and China"), ("about", "About, mission, vision and values"), ("terms", "Terms of service and refund policy"), ("sample-report", "Sample case review report (fictional example)")]:
         lines.append(f"- [{t}]({B.url(B.fn(p, 'en'))})")
     lines += ["", "## Patients by region"] + [f"- [{B.REGIONS[s]['en']['name']}]({B.url(B.fn(s, 'en'))})" for s in B.REGIONS]
     lines += ["", "## Blog"] + [f"- [{p['en']['title']}]({B.BASE}{blog_fn(p['slug'], 'en')})" for p in CB.POSTS]
