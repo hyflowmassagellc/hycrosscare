@@ -8,10 +8,10 @@ def money(n, lang):
     return s.replace(",", "\u202f") + " $"
 
 W = {
- "en": dict(free="Free", from_="from {}", month="{} / month", hour="{} / hour", day="{} / day", page="{} / page", each="{} each", cost="At cost", pct="+{}%", rng="{} – {}", half="{} half day", year="{} / year"),
- "ru": dict(free="Бесплатно", from_="от {}", month="{} / мес.", hour="{} / час", day="{} / день", page="{} / стр.", each="{} за каждую", cost="По фактической стоимости", pct="+{}%", rng="{} – {}", half="{} полдня", year="{} / год"),
- "fr": dict(free="Gratuit", from_="à partir de {}", month="{} / mois", hour="{} / heure", day="{} / jour", page="{} / page", each="{} chacun", cost="Au coût réel", pct="+{} %", rng="{} – {}", half="{} demi-journée", year="{} / an"),
- "es": dict(free="Gratis", from_="desde {}", month="{} / mes", hour="{} / hora", day="{} / día", page="{} / página", each="{} cada uno", cost="Al costo", pct="+{}%", rng="{} – {}", half="{} medio día", year="{} / año"),
+ "en": dict(trip="{} / trip", free="Free", from_="from {}", month="{} / month", hour="{} / hour", day="{} / day", page="{} / page", each="{} each", cost="At cost", pct="+{}%", rng="{} – {}", half="{} half day", year="{} / year"),
+ "ru": dict(trip="{} / поездка", free="Бесплатно", from_="от {}", month="{} / мес.", hour="{} / час", day="{} / день", page="{} / стр.", each="{} за каждую", cost="По фактической стоимости", pct="+{}%", rng="{} – {}", half="{} полдня", year="{} / год"),
+ "fr": dict(trip="{} / trajet", free="Gratuit", from_="à partir de {}", month="{} / mois", hour="{} / heure", day="{} / jour", page="{} / page", each="{} chacun", cost="Au coût réel", pct="+{} %", rng="{} – {}", half="{} demi-journée", year="{} / an"),
+ "es": dict(trip="{} / trayecto", free="Gratis", from_="desde {}", month="{} / mes", hour="{} / hora", day="{} / día", page="{} / página", each="{} cada uno", cost="Al costo", pct="+{}%", rng="{} – {}", half="{} medio día", year="{} / año"),
 }
 
 def price(p, lang):
@@ -208,7 +208,7 @@ CN = {
  "en": dict(title="Pricing — Medical Care in China for International Patients | HyCross Care",
   desc="Fees for patients from anywhere in the world seeking treatment in China: second opinions, check-ups, hospital booking, full coordination, TCM programs and aftercare.",
   eyebrow="Pricing · Care in China", h1="Treatment in China — for patients from anywhere in the world.",
-  lead="Modern hospitals in Guangzhou, Shenzhen, Hainan and other cities offer short waits and much lower costs than the U.S. or Europe. We coordinate everything in your language and agree our fee in writing before we start.",
+  lead="Modern hospitals in Shanghai, Guangzhou, Shenzhen, Hainan and other cities offer short waits and much lower costs than the U.S. or Europe. We coordinate everything in your language and agree our fee in writing before we start.",
   groups=[
    ("Assessment", [
      ("First consultation", "20-minute call or chat: your goals, your records, which city and hospital may fit", ("free",)),
@@ -229,8 +229,12 @@ CN = {
      ("Family annual plan", "One coordinator for the family's care in China, all year", ("year", 3900)),
    ]),
   ],
-  addons=[("Additional translation", ("page", 25)), ("Medical interpreter / companion", ("full_half", 150, 250)), ("Additional hospital estimate", ("each", 350)),
-          ("Urgent start (within 72 hours)", ("pct", 30)), ("Airport transfers, hotel, flights", ("cost",))],
+  addons=[("Additional translation", ("page", 25)),
+          ("Hospital companion in China — half day (up to 4 h) / full day (up to 8 h)", ("full_half", 350, 550)),
+          ("Professional medical interpreter — Russian, French, Spanish, English (in person or by video, minimum 2 hours)", ("hour", 195)),
+          ("Airport pickup or drop-off, private car (parking and tolls at cost)", ("trip", 150)),
+          ("Additional hospital estimate", ("each", 350)),
+          ("Urgent start (within 72 hours)", ("pct", 30)), ("Hotel and flights", ("cost",))],
   b2b=[("Partner onboarding", "Agreement, referral process, materials in your language", ("fix", 1500)),
        ("China Access Desk — Standard", "Up to 2 cases per month, reply within 48 hours", ("month", 2000)),
        ("China Access Desk — Professional", "Up to 5 cases per month, reply within 24 hours", ("month", 4000)),
@@ -245,7 +249,7 @@ CN = {
 CN["ru"] = dict(title="Цены — лечение в Китае для иностранных пациентов | HyCross Care",
   desc="Цены для пациентов со всего мира, желающих лечиться в Китае: второе мнение, чек-ап, запись в клинику, полная координация, программы китайской медицины и наблюдение.",
   eyebrow="Цены · Лечение в Китае", h1="Лечение в Китае — для пациентов из любой страны мира.",
-  lead="Современные больницы Гуанчжоу, Шэньчжэня, Хайнаня и других городов — это короткие сроки ожидания и цены значительно ниже, чем в США или Европе. Мы координируем всё на вашем языке и фиксируем гонорар письменно до начала работы.",
+  lead="Современные больницы Шанхая, Гуанчжоу, Шэньчжэня, Хайнаня и других городов — это короткие сроки ожидания и цены значительно ниже, чем в США или Европе. Мы координируем всё на вашем языке и фиксируем гонорар письменно до начала работы.",
   groups=[
    ("Оценка случая", [
      ("Первичная консультация", "20 минут: ваши цели, документы, какой город и клиника подойдут", ("free",)),
@@ -266,8 +270,12 @@ CN["ru"] = dict(title="Цены — лечение в Китае для инос
      ("Семейный годовой план", "Один координатор для лечения всей семьи в Китае круглый год", ("year", 3900)),
    ]),
   ],
-  addons=[("Дополнительный перевод", ("page", 25)), ("Медицинский переводчик / сопровождающий", ("full_half", 150, 250)), ("Дополнительная смета клиники", ("each", 350)),
-          ("Срочный старт (в течение 72 часов)", ("pct", 30)), ("Трансфер, отель, авиабилеты", ("cost",))],
+  addons=[("Дополнительный перевод", ("page", 25)),
+          ("Сопровождение в больнице в Китае — полдня (до 4 ч) / полный день (до 8 ч)", ("full_half", 350, 550)),
+          ("Профессиональный медицинский переводчик — русский, французский, испанский, английский (лично или по видео, минимум 2 часа)", ("hour", 195)),
+          ("Встреча или проводы в аэропорту, индивидуальный автомобиль (парковка и платные дороги по факту)", ("trip", 150)),
+          ("Дополнительная смета клиники", ("each", 350)),
+          ("Срочный старт (в течение 72 часов)", ("pct", 30)), ("Отель и авиабилеты", ("cost",))],
   b2b=[("Подключение партнёра", "Договор, порядок направления, материалы на вашем языке", ("fix", 1500)),
        ("China Access Desk — Стандарт", "До 2 случаев в месяц, ответ в течение 48 часов", ("month", 2000)),
        ("China Access Desk — Профессиональный", "До 5 случаев в месяц, ответ в течение 24 часов", ("month", 4000)),
@@ -280,7 +288,7 @@ CN["ru"] = dict(title="Цены — лечение в Китае для инос
 CN["fr"] = dict(title="Tarifs — se soigner en Chine pour les patients internationaux | HyCross Care",
   desc="Tarifs pour les patients du monde entier souhaitant se soigner en Chine : deuxième avis, bilans de santé, réservation, coordination complète, programmes de médecine chinoise et suivi.",
   eyebrow="Tarifs · Soins en Chine", h1="Se soigner en Chine — pour les patients du monde entier.",
-  lead="Les hôpitaux modernes de Canton, Shenzhen, Hainan et d'autres villes offrent des délais courts et des coûts bien inférieurs aux États-Unis ou à l'Europe. Nous coordonnons tout dans votre langue et fixons nos honoraires par écrit avant de commencer.",
+  lead="Les hôpitaux modernes de Shanghai, Canton, Shenzhen, Hainan et d'autres villes offrent des délais courts et des coûts bien inférieurs aux États-Unis ou à l'Europe. Nous coordonnons tout dans votre langue et fixons nos honoraires par écrit avant de commencer.",
   groups=[
    ("Évaluation", [
      ("Première consultation", "20 minutes : vos objectifs, votre dossier, la ville et l'hôpital adaptés", ("free",)),
@@ -301,8 +309,12 @@ CN["fr"] = dict(title="Tarifs — se soigner en Chine pour les patients internat
      ("Formule famille annuelle", "Un coordinateur pour les soins de la famille en Chine toute l'année", ("year", 3900)),
    ]),
   ],
-  addons=[("Traduction supplémentaire", ("page", 25)), ("Interprète médical / accompagnateur", ("full_half", 150, 250)), ("Devis d'hôpital supplémentaire", ("each", 350)),
-          ("Démarrage urgent (sous 72 heures)", ("pct", 30)), ("Transferts, hôtel, vols", ("cost",))],
+  addons=[("Traduction supplémentaire", ("page", 25)),
+          ("Accompagnement à l'hôpital en Chine — demi-journée (4 h max.) / journée (8 h max.)", ("full_half", 350, 550)),
+          ("Interprète médical professionnel — russe, français, espagnol, anglais (sur place ou en vidéo, minimum 2 heures)", ("hour", 195)),
+          ("Accueil ou dépose à l'aéroport, voiture privée (parking et péages au coût réel)", ("trip", 150)),
+          ("Devis d'hôpital supplémentaire", ("each", 350)),
+          ("Démarrage urgent (sous 72 heures)", ("pct", 30)), ("Hôtel et vols", ("cost",))],
   b2b=[("Intégration partenaire", "Contrat, processus d'orientation, supports dans votre langue", ("fix", 1500)),
        ("China Access Desk — Standard", "Jusqu'à 2 dossiers par mois, réponse sous 48 heures", ("month", 2000)),
        ("China Access Desk — Professionnel", "Jusqu'à 5 dossiers par mois, réponse sous 24 heures", ("month", 4000)),
@@ -315,7 +327,7 @@ CN["fr"] = dict(title="Tarifs — se soigner en Chine pour les patients internat
 CN["es"] = dict(title="Precios — atención médica en China para pacientes internacionales | HyCross Care",
   desc="Precios para pacientes de todo el mundo que buscan tratamiento en China: segunda opinión, chequeos, reserva de hospital, coordinación completa, programas de medicina china y seguimiento.",
   eyebrow="Precios · Atención en China", h1="Tratamiento en China — para pacientes de cualquier parte del mundo.",
-  lead="Los hospitales modernos de Cantón, Shenzhen, Hainan y otras ciudades ofrecen esperas cortas y costos mucho menores que en EE. UU. o Europa. Coordinamos todo en su idioma y fijamos nuestros honorarios por escrito antes de empezar.",
+  lead="Los hospitales modernos de Shanghái, Cantón, Shenzhen, Hainan y otras ciudades ofrecen esperas cortas y costos mucho menores que en EE. UU. o Europa. Coordinamos todo en su idioma y fijamos nuestros honorarios por escrito antes de empezar.",
   groups=[
    ("Evaluación", [
      ("Primera consulta", "20 minutos: sus objetivos, su historia clínica, qué ciudad y hospital encajan", ("free",)),
@@ -336,8 +348,12 @@ CN["es"] = dict(title="Precios — atención médica en China para pacientes int
      ("Plan familiar anual", "Un coordinador para la atención de la familia en China todo el año", ("year", 3900)),
    ]),
   ],
-  addons=[("Traducción adicional", ("page", 25)), ("Intérprete médico / acompañante", ("full_half", 150, 250)), ("Presupuesto de hospital adicional", ("each", 350)),
-          ("Inicio urgente (en 72 horas)", ("pct", 30)), ("Traslados, hotel, vuelos", ("cost",))],
+  addons=[("Traducción adicional", ("page", 25)),
+          ("Acompañamiento en el hospital en China — medio día (hasta 4 h) / día completo (hasta 8 h)", ("full_half", 350, 550)),
+          ("Intérprete médico profesional — ruso, francés, español, inglés (presencial o por video, mínimo 2 horas)", ("hour", 195)),
+          ("Recogida o traslado al aeropuerto, coche privado (aparcamiento y peajes al costo)", ("trip", 150)),
+          ("Presupuesto de hospital adicional", ("each", 350)),
+          ("Inicio urgente (en 72 horas)", ("pct", 30)), ("Hotel y vuelos", ("cost",))],
   b2b=[("Alta de socio", "Contrato, proceso de derivación, materiales en su idioma", ("fix", 1500)),
        ("China Access Desk — Estándar", "Hasta 2 casos al mes, respuesta en 48 horas", ("month", 2000)),
        ("China Access Desk — Profesional", "Hasta 5 casos al mes, respuesta en 24 horas", ("month", 4000)),
